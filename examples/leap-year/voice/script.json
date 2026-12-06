@@ -1,0 +1,90 @@
+{
+ "lead": 0.45,
+ "tail": 2.1,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "1900 should have been a leap year. It wasn't.",
+   "say": "Nineteen hundred should have been a leap year. It wasn't.",
+   "after": 0.3,
+   "file": "hook.wav",
+   "speed": 1
+  },
+  {
+   "id": "orbit",
+   "text": "Earth takes about 365 and a quarter days to go around the Sun.",
+   "say": "Earth takes about three hundred sixty-five and a quarter days to go around the Sun.",
+   "after": 0.25,
+   "file": "orbit.wav"
+  },
+  {
+   "id": "caesar",
+   "text": "So Julius Caesar's calendar added a leap day every four years.",
+   "after": 0.25,
+   "file": "caesar.wav"
+  },
+  {
+   "id": "exact",
+   "text": "But a year is really 365.2422 days.",
+   "say": "But a year is really three hundred sixty-five point two four two two days.",
+   "after": 0.2,
+   "file": "exact.wav"
+  },
+  {
+   "id": "minutes",
+   "text": "So the calendar ran about 11 minutes too long every year.",
+   "say": "So the calendar ran about eleven minutes too long every year.",
+   "after": 0.25,
+   "file": "minutes.wav"
+  },
+  {
+   "id": "drift",
+   "text": "By the 1500s, those minutes had added up to ten whole days.",
+   "say": "By the fifteen hundreds, those minutes had added up to ten whole days.",
+   "after": 0.25,
+   "file": "drift.wav"
+  },
+  {
+   "id": "pope",
+   "text": "So in 1582, Pope Gregory the 13th deleted them.",
+   "say": "So in fifteen eighty-two, Pope Gregory the Thirteenth deleted them.",
+   "after": 0.2,
+   "file": "pope.wav"
+  },
+  {
+   "id": "oct",
+   "text": "October 4th was followed by October 15th.",
+   "say": "October fourth was followed by October fifteenth.",
+   "after": 0.3,
+   "file": "oct.wav"
+  },
+  {
+   "id": "rule",
+   "text": "And he changed the rule. Years ending in 00 skip the leap day, unless they divide by 400.",
+   "say": "And he changed the rule. Years ending in double zero skip the leap day, unless they divide by four hundred.",
+   "after": 0.25,
+   "file": "rule.wav"
+  },
+  {
+   "id": "years",
+   "text": "So 1700, 1800 and 1900 got no leap day. But 2000 did.",
+   "say": "So seventeen hundred, eighteen hundred and nineteen hundred got no leap day. But two thousand did.",
+   "after": 0.25,
+   "file": "years.wav"
+  },
+  {
+   "id": "next",
+   "text": "The next year to skip it is 2100.",
+   "say": "The next year to skip it is twenty-one hundred.",
+   "after": 0.3,
+   "file": "next.wav"
+  },
+  {
+   "id": "payoff",
+   "text": "So a baby born on February 29th, 2096 will wait eight years for a real birthday.",
+   "say": "So a baby born on February twenty-ninth, twenty ninety-six, will wait eight years for a real birthday.",
+   "after": 0.2,
+   "file": "payoff.wav"
+  }
+ ]
+}

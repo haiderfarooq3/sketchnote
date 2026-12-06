@@ -1,0 +1,1 @@
+{ "lead": 0.45, "tail": 1.8, "lines": [ { "id": "hook", "text": "This page draws itself while I talk.", "after": 0.3 }, { "id": "parts", "text": "Words, arrows, icons and little people, all in marker.", "after": 0.3 }, { "id": "local", "text": "And it all runs on your own computer, for free.", "after": 0.2 } ] }
