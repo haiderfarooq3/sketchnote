@@ -200,7 +200,7 @@ function makeS(shot) {
     const w = o.w ?? 46, h = o.h ?? 24, cx = o.x ?? 50, cy = o.y ?? 40, tail = o.tail ?? [cx - w * 0.25, cy + h * 0.5 + 10], el = newEl('bubble', o.name || String(text).slice(0, 40));
     if (o.kind === 'thought') {
       const pts = []; const n = 9; for (let i = 0; i <= n * 6; i++) { const a = (i / (n * 6)) * Math.PI * 2 - Math.PI / 2, bump = 1 + 0.09 * Math.abs(Math.sin(a * n / 2)); pts.push([cx + Math.cos(a) * w * 0.5 * bump, cy + Math.sin(a) * h * 0.5 * bump]); }
-      addStroke(el, pts, { w: 0.85, ...o, closed: true, smooth: false });
+      addStroke(el, pts, { ...o, w: o.lw ?? 0.85, closed: true, smooth: false });
       const d = [tail[0] - cx, tail[1] - cy], L = Math.hypot(...d), u = [d[0] / L, d[1] / L], e = h * 0.5 + 2;
       for (const [k, r] of [[e + 2.5, 2.2], [e + 7, 1.4]]) addStroke(el, ink.ellipsePts(cx + u[0] * k, cy + u[1] * k, r, r, 14), { w: 0.75, closed: true, smooth: true });
     } else {
@@ -208,8 +208,8 @@ function makeS(shot) {
       // tail: cut the bottom edge near the tail's x and run out to the tail point
       const tx = clamp(tail[0], x + r + 3, x + w - r - 9), pts = [];
       for (const q of base) pts.push(q);
-      addStroke(el, pts, { w: 0.85, ...o, closed: true });
-      addStroke(el, [[tx, y + h - 0.2], tail, [tx + 7, y + h - 0.2]], { w: 0.85, ...o });
+      addStroke(el, pts, { ...o, w: o.lw ?? 0.85, closed: true });
+      addStroke(el, [[tx, y + h - 0.2], tail, [tx + 7, y + h - 0.2]], { ...o, w: o.lw ?? 0.85 });
       addFill(el, [[tx + 0.8, y + h - 0.8], tail, [tx + 6.2, y + h - 0.8]], { color: 'white', alpha: 1, tool: 'liner', gap: 0.6 });
     }
     if (o.fill) addFill(el, ink.ellipsePts(cx, cy, w * 0.47, h * 0.45, 28), { color: o.fill });
@@ -219,7 +219,7 @@ function makeS(shot) {
   S.cloud = (x, y, w, h, o = {}) => { const el = newEl('cloud', o.name), cx = x + w / 2, cy = y + h / 2, pts = [], n = o.bumps ?? 8; for (let i = 0; i <= n * 8; i++) { const a = (i / (n * 8)) * Math.PI * 2, b = 1 + 0.1 * Math.abs(Math.sin((a * n) / 2)); pts.push([cx + Math.cos(a) * (w / 2) * b, cy + Math.sin(a) * (h / 2) * b]); } addStroke(el, pts, { w: 0.9, ...o, closed: true }); if (o.fill) addFill(el, ink.ellipsePts(cx, cy, w * 0.47, h * 0.45, 28), { color: o.fill }); return schedule(S, el, o); };
   S.banner = (text, o = {}) => {
     const w = o.w ?? 70, h = o.h ?? 15, cx = o.x ?? 50, cy = o.y ?? 14, x = cx - w / 2, y = cy - h / 2, f = h * 0.55, el = newEl('banner', o.name || String(text).slice(0, 40));
-    addStroke(el, [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], { w: 0.95, ...o });
+    addStroke(el, [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], { ...o, w: o.lw ?? 0.95 });
     addStroke(el, [[x, y + h * 0.3], [x - f * 1.6, y + h * 0.3], [x - f, y + h * 0.3 + h * 0.5], [x - f * 1.6, y + h * 1.3], [x, y + h * 1.3], [x, y + h]], { w: 0.85 });
     addStroke(el, [[x + w, y + h * 0.3], [x + w + f * 1.6, y + h * 0.3], [x + w + f, y + h * 0.3 + h * 0.5], [x + w + f * 1.6, y + h * 1.3], [x + w, y + h * 1.3], [x + w, y + h]], { w: 0.85 });
     addFill(el, ink.rectPts(x + 0.3, y + 0.3, w - 0.6, h - 0.6), { color: o.color || 'red' });
