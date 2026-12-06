@@ -4,9 +4,13 @@ Hand-drawn notebook explainer videos, made in code. A page of grid paper fills u
 
 It is a [Claude Code](https://claude.com/claude-code) skill: you give Claude a topic, it writes and checks the script, records the voice, lays out the page and renders the video. Everything is free and runs on your own computer: no API keys, no paid voices, no stock footage.
 
-**Demo:** DEMO_LINK
+Demo Short: [Why 1900 wasn't a leap year](https://youtube.com/shorts/AyHWzrl3Tao) (leap years and the 1582 calendar change; public from December 17, 2026).
+
+Write-up: https://haiderfarooq.dev/blog/sketchnote-hand-drawn-notebook-videos-in-code
 
 ![Frames from the demo](docs/demo-frames.jpg)
+
+A 540x960 preview of the first 21 seconds is in [docs/demo.mp4](docs/demo.mp4).
 
 ## What you get
 - 9:16 (Shorts, Reels, TikTok) and 16:9 from the same piece, 1080p at 30 fps, H.264 + AAC at about -14 LUFS, plus an SRT caption file.
