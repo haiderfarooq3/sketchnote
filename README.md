@@ -56,8 +56,8 @@ scenes.orbit = (S) => {
 See [SKILL.md](SKILL.md) for every call and option.
 
 ## Tested on
-- Windows 11 (Intel Iris Xe): PowerShell, Node 22, Chromium from Playwright, ffmpeg 7, Kokoro through `KOKORO_PY`, whisper.cpp at `~/.cache/whisper`. A 57 s Short renders in about 2 minutes.
-- macOS: the same commands work; set `KOKORO_PY` if your default `python3` lacks kokoro-onnx.
+- Windows 11 (Intel Iris Xe): PowerShell, Node 26, Chromium from Playwright, ffmpeg 9, Kokoro through `KOKORO_PY`, whisper.cpp at `~/.cache/whisper`. A 57 s Short renders in about 2 minutes.
+- macOS and Linux: not tested yet. Nothing in the code is Windows-only (paths go through Node's path module and the renderer picks Metal or Vulkan for Chromium), so it should run; set `KOKORO_PY` if your default `python3` lacks kokoro-onnx. Reports welcome.
 
 ## Credits and licence
 MIT, see [LICENSE](LICENSE). Fonts: Caveat (SIL OFL 1.1) and Permanent Marker (Apache 2.0), licences in `engine/fonts`. Details in [NOTICE.md](NOTICE.md).
