@@ -16,7 +16,7 @@ A 540x960 preview of the first 21 seconds is in [docs/demo.mp4](docs/demo.mp4).
 - 9:16 (Shorts, Reels, TikTok) and 16:9 from the same piece, 1080p at 30 fps, H.264 + AAC at about -14 LUFS, plus an SRT caption file.
 - One page per video: square panels in a snake layout joined by hand-drawn arrows. Everything stays on the page once it is drawn.
 - Drawing kit: handwriting and marker lettering, lines, arrows, boxes, circles, clouds, speech and thought bubbles, banners, sticky notes, circled step numbers, bar charts, highlighter, underlines, circling, crossing out, check marks.
-- About 90 hand-drawn icons (calendars, clocks, sun and planets, money, devices, science, transport, nature, symbols) and sketchnote people with 11 poses, 11 faces, hats (pope's mitre, Roman laurel, crown, hard hat...) and held props.
+- About 95 hand-drawn icons (calendars, clocks, sun and planets, money, devices, science, bones and fossils, transport, nature, symbols) and sketchnote people with 11 poses, 11 faces, hats (pope's mitre, Roman laurel, crown, hard hat...) and held props.
 - A marker pen that follows every stroke, word-by-word captions on a strip of tape with the spoken word highlighted, marker scribble sounds, and a calm music bed, all generated in code.
 - A `check` step that fails text outside the Shorts safe zone, captions covering text, overlapping labels, drawings leaving their panel, and frames that render differently twice.
 

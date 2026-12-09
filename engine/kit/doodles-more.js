@@ -127,7 +127,57 @@ const dollar = (cx, cy, s = 1) => {
 
 // ---------- icons ----------
 const DEF = {
-  envelope() {
+  skull() { // a human skull seen from the front: round cranium, two dark eye sockets, a nose hole, a row of upper teeth
+    const ctrl = [[50, 12], [68, 15], [80, 27], [84, 42], [80, 55], [72, 62], [70, 72], [62, 78], [38, 78], [30, 72], [28, 62], [20, 55], [16, 42], [20, 27], [32, 15]];
+    const head = smoothPts(ctrl, true, 6);
+    const eyeL = ellipse(37, 47, 9, 8.5, -8, 20), eyeR = ellipse(63, 47, 9, 8.5, 8, 20);
+    const nose = [[50, 55], [45.5, 64], [54.5, 64]];
+    const teeth = [];
+    for (let i = 0; i < 5; i++) { const x = 37 + i * 5.6; teeth.push(Dt([[x, 69], [x, 77]], { w: 2 })); }
+    return [
+      L(ctrl, { close: true, smooth: true }),
+      L(eyeL, { close: true, w: 2.8 }), L(eyeR, { close: true, w: 2.8 }),
+      L(nose, { close: true, w: 2.6 }),
+      Dt([[34, 69], [66, 69]], { w: 2.2 }),
+      ...teeth,
+      Dt(path(26, 34).q(34, 22, 46, 19).pts, { w: 2.2 }),
+      F(holed(head, eyeL, eyeR, nose)), F(eyeL, 'ink'), F(eyeR, 'ink'), F(nose, 'ink'),
+      S(crescent(head, 50, 44, -30, 150, 0.82, 4, 3)),
+    ];
+  },  jaw() { // a lower jaw (mandible) seen from the side, teeth along the top, chin to the right
+    const o = path(14, 30).l(22, 30).q(26, 52, 40, 54).l(78, 50).q(88, 50, 88, 60).q(86, 74, 70, 76).l(36, 76).q(18, 74, 14, 58).q(12, 44, 14, 30).pts;
+    const teeth = [];
+    for (let i = 0; i < 6; i++) { const x = 42 + i * 7; teeth.push(L([[x, 53], [x, 45], [x + 5.5, 45], [x + 5.5, 52.5]], { w: 2.4 })); }
+    return [
+      L(o, { close: true }),
+      ...teeth,
+      Dt(path(24, 62).q(40, 68, 70, 66).pts, { w: 2.2 }),
+      DOT(30, 46, 2.6),
+      F(o), S(path(18, 60).q(40, 76, 80, 70).l(70, 76).l(36, 76).q(18, 74, 18, 60).pts),
+    ];
+  },
+  tooth() { // a molar with two roots
+    const o = path(26, 28).q(30, 16, 42, 20).q(50, 24, 58, 20).q(70, 16, 74, 28).q(78, 44, 70, 54).l(66, 82).q(64, 88, 59, 82).l(54, 62).q(50, 58, 46, 62).l(41, 82).q(36, 88, 34, 82).l(30, 54).q(22, 44, 26, 28).pts;
+    return [
+      L(o, { close: true }),
+      Dt(path(34, 30).q(42, 36, 50, 30).q(58, 36, 66, 30).pts, { w: 2.4 }),
+      F(o), S(path(30, 50).q(50, 58, 70, 50).l(66, 82).q(64, 88, 59, 82).l(54, 62).q(50, 58, 46, 62).l(41, 82).q(36, 88, 34, 82).l(30, 50).pts),
+    ];
+  },
+  bone() { // a long bone with knobbly ends
+    const o = path(24, 22).q(34, 14, 38, 26).l(66, 54).q(78, 48, 82, 60).q(88, 66, 80, 74).q(84, 86, 72, 82).q(64, 80, 66, 70).l(38, 42).q(26, 48, 20, 40).q(12, 36, 18, 28).q(14, 20, 24, 22).pts;
+    return [L(o, { close: true }), Dt([[42, 38], [64, 60]], { w: 2 }), F(o), S(path(38, 42).l(66, 70).q(64, 80, 72, 82).q(84, 86, 80, 74).pts)];
+  },
+  shovel() { // a digging spade on a long handle
+    const blade = path(56, 60).l(74, 60).q(76, 78, 65, 90).q(54, 78, 56, 60).pts;
+    return [
+      L([[22, 12], [34, 12], [34, 20], [22, 20], [22, 12]], { w: 3 }),
+      L([[28, 20], [64, 58]], { w: 3.4 }),
+      L(blade, { close: true }),
+      L([[54, 58], [76, 58]], { w: 3 }),
+      F(blade, 'accent2'), S(path(65, 66).q(70, 80, 65, 90).q(60, 80, 65, 66).pts),
+    ];
+  },  envelope() {
     const body = rrect(12, 24, 76, 52, 4), seal = circle(50, 54, 6, 20);
     return [
       L(body, { close: true }),
@@ -669,7 +719,11 @@ export const ICON_NAMES = Object.keys(ICONS);
 export function icon(name, o = {}) { const f = ICONS[name]; return f ? f(o) : []; }
 
 export const ICON_META = {
-  envelope: { tags: 'envelope email mail message letter inbox send contact newsletter', accent: 'sky', accent2: 'red' },
+  skull: { tags: 'skull head bone fossil skeleton cranium anatomy human dead', accent: '#e9dcc0' },
+  jaw: { tags: 'jaw jawbone mandible teeth bone fossil skeleton chin', accent: 'brown' },
+  tooth: { tags: 'tooth teeth molar dentist dental bite fossil', accent: 'white' },
+  bone: { tags: 'bone skeleton fossil anatomy dog dig', accent: 'yellow' },
+  shovel: { tags: 'shovel spade dig digging garden excavation archaeology work', accent: 'grey', accent2: 'grey' },  envelope: { tags: 'envelope email mail message letter inbox send contact newsletter', accent: 'sky', accent2: 'red' },
   chat: { tags: 'chat speech bubble talk message comment conversation say quote reply', accent: 'yellow', slot: [20, 22, 60, 36] },
   book: { tags: 'book read learn study knowledge education library story open', accent: 'blue' },
   pencil: { tags: 'pencil write draw edit note sketch create design', accent: 'yellow', accent2: 'pink' },
