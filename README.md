@@ -21,11 +21,12 @@ A 540x960 preview of the first 21 seconds is in [docs/demo.mp4](docs/demo.mp4).
 - A `check` step that fails text outside the Shorts safe zone, captions covering text, overlapping labels, drawings leaving their panel, and frames that render differently twice.
 
 ## Install
-Needs Node 18+, ffmpeg, Python 3 with `kokoro-onnx` + `soundfile` (and the Kokoro model files), and whisper.cpp with `ggml-base.en.bin`.
+Needs Node 18+, ffmpeg, Python 3.9 or newer for the narrator, and whisper.cpp with `ggml-base.en.bin`. `voice --setup` below installs the narrator, Phonon (free, about 100 MB with its model). The older Kokoro voices are optional: `pip install kokoro-onnx soundfile` plus the Kokoro model files.
 
 ```bash
 git clone https://github.com/haiderfarooq3/sketchnote ~/.claude/skills/sketchnote
 cd ~/.claude/skills/sketchnote && npm install && npx playwright install chromium
+node bin/sketchnote.mjs voice --setup
 node bin/sketchnote.mjs doctor
 ```
 `doctor` lists anything missing and how to get it.
@@ -36,7 +37,7 @@ Ask Claude Code for "a sketchnote video about why we have leap years" (or any ex
 ```bash
 SN="node ~/.claude/skills/sketchnote/bin/sketchnote.mjs"
 $SN new pieces/leap-year --from leap-year     # the full worked example
-$SN voice pieces/leap-year                    # Kokoro voice + whisper word timing
+$SN voice pieces/leap-year                    # Phonon voice + whisper word timing
 $SN still pieces/leap-year shots sheet.png --scale 0.25 --cols 7
 $SN check pieces/leap-year                    # and --format 16:9
 $SN export pieces/leap-year leap-year.mp4     # and --format 16:9
@@ -55,9 +56,21 @@ scenes.orbit = (S) => {
 ```
 See [SKILL.md](SKILL.md) for every call and option.
 
+## The voice
+
+The narrator is [Phonon](https://huggingface.co/gradium/phonon-31m-en), a small open voice model that runs on your own CPU. It reads English only. The model and its voices are Apache 2.0, so you can use them in paid work too.
+
+- `Miles` (the default here): drops low and comes back up. For stories, twists, how things work
+- `Preston`: low, steady, clear. For facts, numbers, news, documentary
+- `Juniper`: a warm woman's voice. For gentle and personal stories
+- `Sterling`: a showman. For old newsreels, ads
+- `Micah`: bright and quick. For light, funny videos
+
+Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voice/script.json`. The older Kokoro voices still work: name one (`--voice am_michael`) or add `--engine kokoro`. A script that already names a Kokoro voice keeps it. A line that isn't in English goes to Kokoro too, which reads it with English sounds.
+
 ## Tested on
-- Windows 11 (Intel Iris Xe): PowerShell, Node 26, Chromium from Playwright, ffmpeg 9, Kokoro through `KOKORO_PY`, whisper.cpp at `~/.cache/whisper`. A 57 s Short renders in about 2 minutes.
-- macOS and Linux: not tested yet. Nothing in the code is Windows-only (paths go through Node's path module and the renderer picks Metal or Vulkan for Chromium), so it should run; set `KOKORO_PY` if your default `python3` lacks kokoro-onnx. Reports welcome.
+- Windows 11 (Intel Iris Xe): PowerShell, Node 26, Chromium from Playwright, ffmpeg 9, Phonon and Kokoro (through `KOKORO_PY`), whisper.cpp at `~/.cache/whisper`. A 57 s Short renders in about 2 minutes.
+- macOS and Linux: not tested yet. Nothing in the code is Windows-only (paths go through Node's path module and the renderer picks Metal or Vulkan for Chromium), so it should run; for the Kokoro voices, set `KOKORO_PY` if your default `python3` lacks kokoro-onnx. Reports welcome.
 
 ## Credits and licence
 MIT, see [LICENSE](LICENSE). Fonts: Caveat (SIL OFL 1.1) and Permanent Marker (Apache 2.0), licences in `engine/fonts`. Details in [NOTICE.md](NOTICE.md).

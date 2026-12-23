@@ -1,6 +1,6 @@
 ---
 name: "sketchnote"
-description: "Make a narrated hand-drawn sketchnote video: a notebook page on grid paper fills up with marker doodles while the narrator talks. Words write themselves in handwriting, arrows, boxes, speech bubbles, banners and sticky notes draw in stroke by stroke, 80+ hand-drawn icons and little bean-people (poses, faces, hats) appear, a marker pen moves over the paper, the camera glides from panel to panel and pulls back at the end to show the whole page as a one-page summary; captions sit on a strip of tape with the spoken word highlighted, plus marker scribble sounds and a calm music bed made in code. Free and local: Canvas 2D in headless Chromium, Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use for explainers, 'why does X happen', how-it-works, history in steps, rules and numbers, study notes, or when the user asks for a sketchnote, whiteboard, notebook, doodle or hand-drawn explainer look."
+description: "Make a narrated hand-drawn sketchnote video: a notebook page on grid paper fills up with marker doodles while the narrator talks. Words write themselves in handwriting, arrows, boxes, speech bubbles, banners and sticky notes draw in stroke by stroke, 80+ hand-drawn icons and little bean-people (poses, faces, hats) appear, a marker pen moves over the paper, the camera glides from panel to panel and pulls back at the end to show the whole page as a one-page summary; captions sit on a strip of tape with the spoken word highlighted, plus marker scribble sounds and a calm music bed made in code. Free and local: Canvas 2D in headless Chromium, Phonon or Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use for explainers, 'why does X happen', how-it-works, history in steps, rules and numbers, study notes, or when the user asks for a sketchnote, whiteboard, notebook, doodle or hand-drawn explainer look."
 argument-hint: "[topic] [9:16 | 16:9]"
 ---
 
@@ -11,18 +11,21 @@ You make 30-90 s explainer videos (or 3-4 minute ones) drawn on one notebook pag
 Everything runs through `bin/sketchnote.mjs` in this skill folder. Call it `SN="node <this skill dir>/bin/sketchnote.mjs"`. Pieces live in the user's project, e.g. `<project>/pieces/<name>/`.
 
 ## 0. Setup check
-`$SN doctor` checks Node, ffmpeg, Playwright + Chromium, whisper-cli + model and Kokoro (Python + model files), and prints the fix for anything missing. On Windows set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
+`$SN doctor` checks Node, ffmpeg, Playwright + Chromium, whisper-cli + model and the narrator, and prints the fix for anything missing. No Phonon yet? `$SN voice --setup` installs it once (free, Python 3.9 or newer). The older Kokoro voices are optional: set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
 
 ## 1. Script (facts first)
 - 10-14 lines for a 45-60 s Short (about 3 words a second), 30-45 lines for 3-4 minutes. One idea per line; the first line is the hook (a surprising claim, a number, a question).
 - Check every claim against two reliable sources and keep the list for the description. When sources disagree, use the safer number or cut it.
-- Write digits in `text` (they show in the captions) and the spoken form in `say` when Kokoro would misread them: `{ "id": "year", "text": "In 1582,", "say": "In fifteen eighty-two," }`.
+- Write digits in `text` (they show in the captions) and the spoken form in `say` when the narrator would misread them: `{ "id": "year", "text": "In 1582,", "say": "In fifteen eighty-two," }`.
 - `voice/script.json`: `{ "lead": 0.45, "tail": 2.0, "lines": [{ "id": "hook", "text": "...", "after": 0.3 }] }`. A line id can't be `voice`. Give the last line a long `tail` (about 2 s) if you end on the whole-page pull-back.
 
 ## 2. Voice + timing
-`$SN new <project>/pieces/<name>` copies the starter (`--from leap-year` copies the full worked example). Edit the script, then `$SN voice <piece> [--voice am_michael] [--speed 1.15]`.
-- Kokoro writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, one line at a time.
+`$SN new <project>/pieces/<name>` copies the starter (`--from leap-year` copies the full worked example). Edit the script, then `$SN voice <piece> [--voice Miles] [--speed 1.05]`.
+- The narrator writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, one line at a time.
 - Read the `align: N/M words heard` line (aim for 90%+). Reword anything misheard and redo just those lines with `--only id1,id2`; a line faster than ~3.5 words a second sounds rushed: give it `"speed": 1.0` in script.json and redo it.
+- **The narrator** is Phonon, a small voice model that runs on the CPU and reads English only. The default here is `Miles` at speed 1.05: lively and clear for explainers. Others: `Preston` (low, steady, clear: facts, numbers, news, documentary), `Juniper` (a warm woman's voice: gentle and personal stories), `Sterling` (a showman: old newsreels, ads), `Micah` (bright and quick: light, funny videos). Pick one with `--voice`, or put `"voice": "Juniper"` at the top of script.json; a line can have its own `"voice"` and `"speed"`.
+- **One line again:** `--only id1` keeps the voice of the lines around it, and `--seed 2` gives another reading. Put `"seed": 2` on that line in script.json to keep that reading when the whole script is read again.
+- **Kokoro** still reads when a script or `--voice` names a Kokoro voice (`am_michael`, `af_heart`, `bm_george` ...), with `--engine kokoro`, when a line isn't in English (Kokoro then reads it with English sounds), and when Phonon isn't installed.
 
 ## 3. Scenes
 Write `story.js` in the piece folder: `const { scenes } = window.SN;` then one `scenes.<line id> = (S) => { ... }` per line. Cut inside a line with `window.SN.split(lineId, word, n, newKey)` and add `scenes[newKey]`. Read `examples/leap-year/story.js` first.

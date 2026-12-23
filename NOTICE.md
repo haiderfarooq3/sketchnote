@@ -11,4 +11,5 @@ sketchnote is original code by Haider Farooq (MIT, see LICENSE). Every drawing, 
 - No third-party drawing library is bundled. The hand-drawn look (wobble, overshoot, marker zig-zag fills) is written from scratch; the idea of sketchy rendering is well known from projects such as Rough.js (MIT), but none of its code is used.
 
 ## Tools it runs (installed separately, not bundled)
+- Phonon, installed separately, for the voice: the `phonon-31m-en` model and its voices by Gradium (Apache-2.0, https://huggingface.co/gradium/phonon-31m-en and https://huggingface.co/gradium/phonon-voices) and the `ptts` package that runs them (MIT or Apache-2.0, https://github.com/gradium-ai/xn-ptts). Only this English 31m model: Gradium's other sizes are CC BY-NC.
 - Playwright + Chromium (Apache 2.0), ffmpeg (LGPL/GPL builds), Kokoro TTS via kokoro-onnx (Apache 2.0 model and code), whisper.cpp (MIT) with the ggml-base.en model (MIT).
