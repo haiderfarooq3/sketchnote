@@ -74,3 +74,5 @@ Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voic
 
 ## Credits and licence
 MIT, see [LICENSE](LICENSE). Fonts: Caveat (SIL OFL 1.1) and Permanent Marker (Apache 2.0), licences in `engine/fonts`. Details in [NOTICE.md](NOTICE.md).
+
+Want one made for your product or channel instead? [Pick a style and say what it's for](https://haiderfarooq.dev/content?style=sketchnote#start).
